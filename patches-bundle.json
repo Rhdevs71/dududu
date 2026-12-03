@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-10-01T17:03:06",
-  "description": "## [1.28.2](https://github.com/Rhdevs71/dududu/compare/v1.28.1...v1.28.2) (2026-10-01)\n\n### 🐛 Bug Fixes\n\n* **facebook:** access instructions via method implementation in SettingsPatch ([0ca2a90](https://github.com/Rhdevs71/dududu/commit/0ca2a90652338094956524e1bdfd353eba16c0d3))\n* **facebook:** count hooked return instructions with Int counter ([af2bf54](https://github.com/Rhdevs71/dududu/commit/af2bf54d77b6411797bbf20f7e678d3f09470abc))\n* **facebook:** fix 1uY.AH5 crash, inject native reels 3-dots downloader, and clean overlay dialog ([8c85620](https://github.com/Rhdevs71/dududu/commit/8c8562074211134dd96009b9efe70e9bb54514aa))\n* **facebook:** fix compilation errors in FacebookReelsMenuHook and add getCurrentActivity in RhpatchFacebookInjector ([2c559a3](https://github.com/Rhdevs71/dududu/commit/2c559a343d2545ae47cce88e1f87d47d1f479833))\n* **facebook:** fix instructions iteration in SettingsPatch LX/TXv hook ([dff2708](https://github.com/Rhdevs71/dududu/commit/dff27082e153119a9ae667f5d33991282e51bad6))",
-  "download_url": "https://github.com/Rhdevs71/dududu/releases/download/v1.28.2/patches-1.28.2.mpp",
-  "signature_download_url": "https://github.com/Rhdevs71/dududu/releases/download/v1.28.2/patches-1.28.2.mpp.asc",
-  "version": "1.28.2"
+  "created_at": "2026-12-03T10:29:47",
+  "description": "## [1.29.0](https://github.com/Rhdevs71/dududu/compare/v1.28.2...v1.29.0) (2026-12-03)\n\n### 🐛 Bug Fixes\n\n* **build:** remove duplicate android.library plugin declaration from root build ([e648f6a](https://github.com/Rhdevs71/dududu/commit/e648f6ab0fc6b7bf3e25288d67705d1fee3025f5))\n\n### ✨ New Features\n\n* **morphe:** migrate to Morphe 2.x, add universal all-apps ads/spoof patches, and streamline eFootball ([7b3ea49](https://github.com/Rhdevs71/dududu/commit/7b3ea49a6e3023403d68c025a3bcbb0393854a6f))",
+  "download_url": "https://github.com/Rhdevs71/dududu/releases/download/v1.29.0/patches-1.29.0.mpp",
+  "signature_download_url": "https://github.com/Rhdevs71/dududu/releases/download/v1.29.0/patches-1.29.0.mpp.asc",
+  "version": "1.29.0"
 }

@@ -1,3 +1,13 @@
+## [1.29.0](https://github.com/Rhdevs71/dududu/compare/v1.28.2...v1.29.0) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* **build:** remove duplicate android.library plugin declaration from root build ([e648f6a](https://github.com/Rhdevs71/dududu/commit/e648f6ab0fc6b7bf3e25288d67705d1fee3025f5))
+
+### ✨ New Features
+
+* **morphe:** migrate to Morphe 2.x, add universal all-apps ads/spoof patches, and streamline eFootball ([7b3ea49](https://github.com/Rhdevs71/dududu/commit/7b3ea49a6e3023403d68c025a3bcbb0393854a6f))
+
 ## [1.28.2](https://github.com/Rhdevs71/dududu/compare/v1.28.1...v1.28.2) (2026-10-01)
 
 ### 🐛 Bug Fixes
