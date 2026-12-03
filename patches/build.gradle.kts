@@ -1,9 +1,11 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 group = "Rhdevs71"
 
 patches {
     about {
-        name = "Piko"
-        description = "Morphe patches focused on Twitter/X & Instagram"
+        name = "Piko Patches"
+        description = "Morphe 2.x patches for Universal Ads/Compatibility & eFootball"
         source = "git@github.com:Rhdevs71/dududu.git"
         author = "Rhdevs71"
         contact = "na"
@@ -12,41 +14,49 @@ patches {
     }
 }
 
-dependencies {
-    compileOnly("com.github.REAndroid:ARSCLib:a28c6fb2a7")
+// Separate configuration so gson is available at runtime for the
+// generatePatchesList task but never bundled into the APK.
+val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
 
-    // Used by JsonGenerator.
-    implementation(libs.gson)
-
-    implementation(libs.morphe.patches.library)
+configurations.compileClasspath {
+    attributes {
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
+    }
 }
 
-tasks {
-    register<JavaExec>("checkStringResources") {
-        description = "Checks resource strings for invalid formatting"
-
-        dependsOn(compileKotlin)
-
-        classpath = sourceSets["main"].runtimeClasspath
-        mainClass.set("app.morphe.util.resource.CheckStringKt")
-    }
-
-    register<JavaExec>("generatePatchesList") {
-        description = "Build patch with patch list"
-
-        dependsOn(build)
-
-        classpath = sourceSets["main"].runtimeClasspath
-        mainClass.set("app.morphe.util.PatchListGeneratorKt")
-    }
-    // Used by gradle-semantic-release-plugin.
-    publish {
-        dependsOn("generatePatchesList")
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
     }
 }
 
 kotlin {
     compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
         freeCompilerArgs = listOf("-Xcontext-parameters")
+    }
+}
+
+dependencies {
+    implementation(libs.guava)
+    implementation(libs.morphe.patches.library)
+    patchListGeneratorClasspath(libs.gson)
+}
+
+tasks {
+    register<JavaExec>("generatePatchesList") {
+        description = "Build patch with patch list"
+
+        dependsOn(build, "buildAndroid")
+
+        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
+        mainClass.set("app.morphe.util.PatchListGeneratorKt")
+    }
+
+    // Used by gradle-semantic-release-plugin.
+    publish {
+        dependsOn("generatePatchesList")
     }
 }
